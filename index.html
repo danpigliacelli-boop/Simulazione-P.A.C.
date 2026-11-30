@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulatore PAC</title>
+<meta name="author" content="Daniele Pigliacelli - BrAIn Flow">
+<meta name="description" content="Simulatore di piano di accumulo (PAC) con costi, imposte e due ipotesi di inflazione. Ideato e realizzato da Daniele Pigliacelli - BrAIn Flow.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simulatore PAC - Daniele Pigliacelli | BrAIn Flow">
+<meta property="og:description" content="Calcola l'evoluzione di un piano di accumulo con costi, imposte e inflazione. Ideato e realizzato da Daniele Pigliacelli - BrAIn Flow.">
 <style>
 /* Pagina contenitore: il simulatore ha i propri stili isolati; qui si aggiungono sfondo e tema scuro. */
 :root{--pagebg:#EEF2F0;--pagefg:#10201B}
@@ -26,6 +31,8 @@ body{margin:0;background:var(--pagebg);color:var(--pagefg);padding-block:20px 40
 #pacsim [hidden]{display:none!important}
 #pacsim h2{font-size:17px;font-weight:700;line-height:1.25;color:var(--ink)}
 #pacsim .ps-title{font-size:clamp(26px,6cqw,38px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:6px}
+#pacsim .ps-by{display:block;font-size:13.5px;color:var(--muted);margin:-2px 0 10px}
+#pacsim .ps-by b{font-weight:700;color:var(--ink)}
 #pacsim .ps-lead{color:var(--muted);max-width:62ch;margin-bottom:18px}
 #pacsim .ps-layout{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "inputs" "res" "chart" "infl" "hist" "scen" "table" "notes"}
 @container ps (min-width:860px){#pacsim .ps-layout{grid-template-columns:340px minmax(0,1fr);align-items:start;grid-template-areas:"inputs hero" "inputs res" "inputs chart" "inputs infl" "inputs hist" "inputs scen" "inputs table" "inputs notes"}}
@@ -135,6 +142,7 @@ body{margin:0;background:var(--pagebg);color:var(--pagefg);padding-block:20px 40
 </style>
 
 <div class="ps-title" role="heading" aria-level="2">Simulatore PAC</div>
+<p class="ps-by">Ideato e realizzato da <b>Daniele Pigliacelli</b> - <b>BrAIn Flow</b></p>
 <p class="ps-lead">Calcola come cresce un piano di accumulo con versamenti periodici, tenendo conto di costi, imposte e inflazione. Con l'ISIN e lo storico dei prezzi di un ETF puoi anche ripetere il piano sui prezzi reali.</p>
 
 <div class="ps-layout">
@@ -174,7 +182,7 @@ body{margin:0;background:var(--pagebg);color:var(--pagefg);padding-block:20px 40
 <div class="ps-sec">
 <h2>Rendimento e costi</h2>
 <label class="ps-f"><span class="ps-l">Rendimento annuo lordo atteso</span><span class="ps-inp"><input data-k="ret" type="number" inputmode="decimal" min="-20" max="30" step="0.1" value="6"><span class="ps-u">%</span></span><input data-k="retR" type="range" min="-5" max="15" step="0.1" value="6" aria-label="Rendimento annuo lordo atteso"></label>
-<label class="ps-f"><span class="ps-l">Costi annui (TER, custodia)</span><span class="ps-inp"><input data-k="cost" type="number" inputmode="decimal" min="0" max="10" step="0.05" value="0.20"><span class="ps-u">%</span></span><span class="ps-h">Il bollo sul deposito titoli (0,2% annuo, se dovuto) va aggiunto qui.</span></label>
+<label class="ps-f"><span class="ps-l">Costi annui (TER, custodia)</span><span class="ps-inp"><input data-k="cost" type="number" inputmode="decimal" min="0" max="10" step="0.05" value="0.20"><span class="ps-u">%</span></span><span class="ps-h">Il bollo sul deposito titoli (0,2% annuo, se dovuto) va aggiunto qui.</span><span class="ps-status ps-ok" data-k="terMsg" hidden></span></label>
 <div class="ps-row2">
 <label class="ps-f"><span class="ps-l">Commissione fissa</span><span class="ps-inp"><input data-k="fixed" type="number" inputmode="decimal" min="0" step="0.5" value="0"><span class="ps-u">€</span></span></label>
 <label class="ps-f"><span class="ps-l">Commissione %</span><span class="ps-inp"><input data-k="pfee" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="0"><span class="ps-u">%</span></span></label>
@@ -193,13 +201,18 @@ body{margin:0;background:var(--pagebg);color:var(--pagefg);padding-block:20px 40
 <span class="ps-l">Nome del fondo o ETF</span>
 <span class="ps-inp"><input class="ps-name" data-k="fname" type="text" readonly tabindex="-1" aria-readonly="true" placeholder="Il nome compare dopo aver inserito l'ISIN"></span>
 </label>
-<p class="ps-status" data-k="fnameMsg">Il nome è riconosciuto in automatico e non è modificabile: inserisci solo il codice ISIN.</p>
+<p class="ps-status" data-k="fnameMsg">Nome e TER compaiono in automatico solo per gli ISIN dell'elenco verificato. Il nome non è modificabile.</p>
+<p class="ps-h">Elenco verificato: iShares Core MSCI World (IE00B4L5Y983), Vanguard FTSE All-World Acc (IE00BK5BQT80) e Dist (IE00B3RBWM25), iShares Core S&amp;P 500 (IE00B5BMR087), SPDR MSCI World (IE00BFY0GT14), Xtrackers EUR Overnight Rate Swap (LU0290358497). Lo storico dei prezzi non è incluso: va sempre caricato in CSV.</p>
 <p class="ps-status" data-k="isinMsg">12 caratteri: 2 lettere del paese, 9 tra lettere e cifre, 1 cifra di controllo.</p>
 <a class="ps-lnk" data-k="isinLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Apri la scheda su justETF (sito esterno)</a>
 <div class="ps-f">
 <span class="ps-l">Storico dei prezzi (file CSV)</span>
 <input data-k="file" type="file" accept=".csv,.txt,text/csv,text/plain" aria-label="Carica il file CSV con lo storico dei prezzi">
 <span class="ps-h">Servono una colonna con la data e una con il prezzo. I dati restano nel tuo browser e non vengono inviati a nessuno.</span>
+<details>
+<summary>Dove trovo il file CSV?</summary>
+<p class="ps-h" style="margin-top:6px">Alcuni emittenti e siti di quotazioni permettono di scaricare lo storico dei prezzi in formato CSV dalla scheda dello strumento (cerca "storico prezzi" o "download"). Non tutti lo offrono gratis. Scegli un periodo lungo, con almeno 14 prezzi su più di un anno, e se c'è il prezzo rettificato usa quello. Rispetta le condizioni d'uso del sito da cui scarichi i dati.</p>
+</details>
 </div>
 <details>
 <summary>Oppure incolla i dati</summary>
@@ -307,6 +320,7 @@ body{margin:0;background:var(--pagebg);color:var(--pagefg);padding-block:20px 40
 <li>Il rendimento netto effettivo è il tasso annuo che collega tutti i versamenti al capitale finale dopo imposta.</li>
 <li>Il valore reale divide il capitale netto per i prezzi cumulati con ciascuna delle due ipotesi di inflazione. Il rendimento netto reale è (1 + rendimento netto) / (1 + inflazione) - 1.</li>
 <li>Nel backtest ogni versamento compra quote al prezzo di chiusura dell'ultimo giorno del mese. Lo storico viene portato a una cadenza mensile e i mesi senza prezzo ripetono l'ultimo disponibile.</li>
+<li>Per gli ISIN dell'elenco verificato il costo annuo (TER) viene inserito in automatico, ma può cambiare nel tempo: controlla sempre il documento informativo (KID) dell'emittente. Spread, commissioni del broker e bollo non sono nel TER.</li>
 <li>La cifra di controllo dell'ISIN verifica solo che il codice sia scritto in modo coerente. Non prova che lo strumento esista e non dice quale indice replica.</li>
 </ul>
 <p class="ps-small">Simulazione a scopo illustrativo. Non garantisce risultati futuri e non è una consulenza finanziaria.</p>
@@ -314,7 +328,7 @@ body{margin:0;background:var(--pagebg);color:var(--pagefg);padding-block:20px 40
 
 </div>
 
-<p class="ps-sign">Ideato e realizzato da <b>Daniele Pigliacelli</b> - <b>BrAIn Flow</b></p>
+<p class="ps-sign">Ideato e realizzato da <b>Daniele Pigliacelli</b> - <b>BrAIn Flow</b><br>© 2026 Daniele Pigliacelli - BrAIn Flow. Tutti i diritti riservati.</p>
 
 <script>
 (function(){
@@ -374,26 +388,29 @@ for(var j=digits.length-1;j>=0;j--){var d=digits.charCodeAt(j)-48;if(dbl){d*=2;i
 return sum%10===0?'ok':'checksum';
 }
 var isinOk='';
-/* Elenco interno: solo ISIN verificati su fonti pubbliche (justETF, emittenti). Non è un database completo. */
+/* Elenco interno: solo ISIN verificati su fonti pubbliche (justETF, emittenti) il 27/11/2026. Nomi e TER possono cambiare nel tempo. Non è un database completo. */
 var KNOWN={
-'IE00B4L5Y983':'iShares Core MSCI World UCITS ETF USD (Acc)',
-'IE00BK5BQT80':'Vanguard FTSE All-World UCITS ETF (USD) Accumulating',
-'IE00B3RBWM25':'Vanguard FTSE All-World UCITS ETF (USD) Distributing',
-'IE00B5BMR087':'iShares Core S&P 500 UCITS ETF USD (Acc)',
-'IE00BFY0GT14':'State Street SPDR MSCI World UCITS ETF USD Unhedged (Acc)',
-'LU0290358497':'Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C'
+'IE00B4L5Y983':{n:'iShares Core MSCI World UCITS ETF USD (Acc)',ter:0.20},
+'IE00BK5BQT80':{n:'Vanguard FTSE All-World UCITS ETF (USD) Accumulating',ter:0.14},
+'IE00B3RBWM25':{n:'Vanguard FTSE All-World UCITS ETF (USD) Distributing',ter:0.14},
+'IE00B5BMR087':{n:'iShares Core S&P 500 UCITS ETF USD (Acc)',ter:0.07},
+'IE00BFY0GT14':{n:'State Street SPDR MSCI World UCITS ETF USD Unhedged (Acc)',ter:0.12},
+'LU0290358497':{n:'Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C',ter:0.10}
 };
+var autoTer=false,prevCost='';
+function restoreCost(){if(autoTer){E.cost.value=prevCost;autoTer=false;render();}}
 function setName(n){E.fname.value=n;}
 function setStatus(cls,txt){E.isinMsg.className='ps-status'+(cls?' '+cls:'');E.isinMsg.textContent=txt;}
 function updateIsin(){
 var s=E.isin.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
 if(E.isin.value!==s){E.isin.value=s;}
 isinOk='';E.isinLink.hidden=true;
-var known=Object.prototype.hasOwnProperty.call(KNOWN,s)?KNOWN[s]:'';
+var kn=Object.prototype.hasOwnProperty.call(KNOWN,s)?KNOWN[s]:null,known=kn?kn.n:'';
 var valid=s.length===12&&isinCheck(s)==='ok';
-if(valid&&known){setName(known);E.fnameMsg.textContent='Nome riconosciuto dall\'elenco interno (schede pubbliche justETF/emittente).';}
-else if(valid){setName('');E.fnameMsg.textContent='Nome non disponibile: questo ISIN non è nel mio elenco verificato e non lo invento. Controllalo sulla scheda justETF qui sotto.';}
-else{setName('');E.fnameMsg.textContent='Il nome è riconosciuto in automatico e non è modificabile: inserisci solo il codice ISIN.';}
+if(valid&&known){setName(known);E.fnameMsg.textContent='Nome e costo annuo (TER) riconosciuti dall\'elenco interno (schede pubbliche, verificate il 27/11/2026).';
+if(!autoTer){prevCost=E.cost.value;}autoTer=true;E.cost.value=String(kn.ter);E.terMsg.textContent='TER '+pct(kn.ter,2)+' inserito in automatico per questo ISIN (fonte: schede pubbliche, verificato il 27/11/2026). Puoi modificarlo.';E.terMsg.hidden=false;render();}
+else if(valid){setName('');E.terMsg.hidden=true;restoreCost();E.fnameMsg.textContent='Nome e TER non disponibili: questo ISIN non è nell\'elenco verificato e non li invento. Inserisci tu il costo annuo e controlla lo strumento sulla scheda justETF qui sotto.';}
+else{setName('');E.terMsg.hidden=true;restoreCost();E.fnameMsg.textContent='Nome e TER compaiono in automatico solo per gli ISIN dell\'elenco verificato. Il nome non è modificabile.';}
 if(!s){setStatus('','12 caratteri: 2 lettere del paese, 9 tra lettere e cifre, 1 cifra di controllo.');}
 else if(s.length<12){setStatus('','Servono 12 caratteri, finora ne hai '+s.length+'.');}
 else{
@@ -808,6 +825,7 @@ root.querySelectorAll('[data-vb]').forEach(function(btn){
 btn.addEventListener('click',function(){E.inflB.value=btn.getAttribute('data-vb');render();});
 });
 E.isin.addEventListener('input',updateIsin);
+E.cost.addEventListener('input',function(){autoTer=false;E.terMsg.hidden=true;});
 if(window.ResizeObserver){
 new ResizeObserver(function(){
 if(Math.floor(E.chart.clientWidth)!==lastW){drawChart();}
